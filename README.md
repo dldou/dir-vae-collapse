@@ -3,11 +3,14 @@
 **Delphine Doutsas and Bruno Figliuzzi**
 
 This repository contains the code accompanying our paper. Variational Autoencoders (VAEs) are trained by minimizing the negative $\beta$-ELBO,
-$$
-    \mathcal L_\beta = L_{\text{Rec.}} + \beta \mathrm{KL},
-$$
-for a fixed $\beta$. However, they might suffer from posterior collapse, where the variational posterior distribution $q_\phi(z\mid y)$ becomes equal to the prior $p(z)$ and independent from the observation. In this work, through a local stability analysis, we derive a critical value $\beta_c$ above which the collapsed solution is a local minimum in Dirichlet $\beta$-VAEs with a symmetric prior and an affine Gaussian decoder. 
-With:
+```math
+    L_\beta = L_{\text{Rec.}} + \beta \mathrm{KL},
+```
+for a fixed $\beta$. However, they might suffer from posterior collapse, where the variational posterior distribution $q_\phi(z\mid y)$ becomes equal to the prior $p(z)$ and independent from the observation. In this work, through a local stability analysis, we derive a critical value 
+```math
+\beta_c = \frac{\lambda_\max(\Sigma)}{\sigma^2} \frac{Ka+1}{K a^2 \psi_1(a)}
+```
+above which the collapsed solution is a local minimum in Dirichlet $\beta$-VAEs with a symmetric prior and an affine Gaussian decoder and where
 - A symmetric Dirichlet prior $p(z)=\mathrm{Dir}(a\mathbf{1}_K)$, with $z \in \Delta^{K-1}$ (the simplex) and $a>0$; 
 - The largest eigenvalue $\lambda_{\max}(\Sigma)$ of the data covariance matrix $\Sigma$;
 - The Gaussian likelihood variance $\sigma^2$;
